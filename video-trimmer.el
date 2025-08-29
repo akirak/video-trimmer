@@ -73,28 +73,29 @@ To prevent re-encoding, set this value to (\"-c:v\" \"copy\" \"-c:a\" \"copy\").
 (defvar-local video-trimmer--frame-file nil)
 (defvar-local video-trimmer--active-control 'front)
 
+(defvar-keymap video-trimmer-mode-map
+  "TAB" #'video-trimmer-cycle-active-control
+  "<right>" #'video-trimmer-move-forward
+  "<left>" #'video-trimmer-move-backward
+  "C-M-[" #'video-trimmer-move-bar-backward
+  "C-M-]" #'video-trimmer-move-bar-forward
+  "<up>" #'video-trimmer-increment-increment
+  "<down>" #'video-trimmer-decrement-increment
+  "}" #'video-trimmer-move-front-forward
+  "{" #'video-trimmer-move-front-backward
+  "]" #'video-trimmer-move-back-forward
+  "[" #'video-trimmer-move-back-backward
+  "+" #'video-trimmer-increment-increment
+  "-" #'video-trimmer-decrement-increment
+  "RET" #'video-trimmer-save-trimmed-copy
+  "?" #'video-trimmer-menu)
+
 (define-derived-mode video-trimmer-mode special-mode "Video trimmer"
   "Mode for trimming videos."
   (setq-local cursor-type nil)
   (setq-local video-trimmer--total nil)
   (setq-local video-trimmer--trim-front nil)
   (setq-local video-trimmer--trim-back nil))
-
-(define-key video-trimmer-mode-map (kbd "TAB") #'video-trimmer-cycle-active-control)
-(define-key video-trimmer-mode-map (kbd "<right>") #'video-trimmer-move-forward)
-(define-key video-trimmer-mode-map (kbd "<left>") #'video-trimmer-move-backward)
-(define-key video-trimmer-mode-map (kbd "C-M-[") #'video-trimmer-move-bar-backward)
-(define-key video-trimmer-mode-map (kbd "C-M-]") #'video-trimmer-move-bar-forward)
-(define-key video-trimmer-mode-map (kbd "<up>") #'video-trimmer-increment-increment)
-(define-key video-trimmer-mode-map (kbd "<down>") #'video-trimmer-decrement-increment)
-(define-key video-trimmer-mode-map (kbd "}") #'video-trimmer-move-front-forward)
-(define-key video-trimmer-mode-map (kbd "{") #'video-trimmer-move-front-backward)
-(define-key video-trimmer-mode-map (kbd "]") #'video-trimmer-move-back-forward)
-(define-key video-trimmer-mode-map (kbd "[") #'video-trimmer-move-back-backward)
-(define-key video-trimmer-mode-map (kbd "+") #'video-trimmer-increment-increment)
-(define-key video-trimmer-mode-map (kbd "-") #'video-trimmer-decrement-increment)
-(define-key video-trimmer-mode-map (kbd "RET") #'video-trimmer-save-trimmed-copy)
-(define-key video-trimmer-mode-map (kbd "?") #'video-trimmer-menu)
 
 ;;;###autoload
 (defun video-trimmer-trim-file (file)
